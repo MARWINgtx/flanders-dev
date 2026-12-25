@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLT — компьютеры и комплектующие</title>
+<meta name="description" content="Готовые ПК, сборка на заказ и комплектующие. Подберите компьютер в конфигураторе VOLT.">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Cpath fill='%23ff7128' d='M0 2h10l6 19L29 2h12L18 35H11z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="products.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top">
+<div class="back"><a href="../volt-project.html">Flanders &nbsp; / &nbsp; К проекту VOLT</a><span>Демо магазина</span></div>
+<header><div class="wrap head">
+<a href="#top" class="logo" aria-label="VOLT, главная"><svg viewBox="0 0 156 36" fill="currentColor" aria-hidden="true"><path fill="var(--a)" d="M0 2h11l7 22L33 2h13L22 35H11zm15 0h13l-9 13z"/><path fill-rule="evenodd" d="M55 2H76Q85 2 83 11L80 26Q78 35 69 35H48Q39 35 41 26L44 11Q46 2 55 2ZM57 10Q54 10 54 13L52 24Q51 27 54 27H67Q70 27 70 24L72 13Q73 10 70 10ZM91 2H102L97 26H117L115 35H84ZM116 2H155L153 11H139L134 35H123L128 11H114Z"/></svg></a>
+<nav><button data-do="cats" aria-expanded="false">Каталог <i data-icon="down"></i></button><a href="#builder">Конфигуратор</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+<form id="searchBox" role="search"><i data-icon="search"></i><input id="query" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу" autocomplete="off" maxlength="80"><button type="button" class="clear" hidden data-do="clear" aria-label="Очистить поиск"><i data-icon="x"></i></button><div class="pop" id="results" hidden></div></form>
+<div class="tools">
+<button class="iconBtn mob" data-do="search" aria-label="Поиск"><i data-icon="search"></i></button>
+<button class="iconBtn" data-do="likes" aria-label="Избранное"><i data-icon="heart"></i><b id="likeDot" hidden></b></button>
+<button class="bag" data-do="cart" aria-label="Корзина"><i data-icon="cart"></i><span>Корзина</span><b id="qty">0</b></button>
+<button class="iconBtn mob" data-do="menu" aria-label="Меню"><i data-icon="menu"></i></button>
+</div>
+<div class="pop" id="cats" hidden></div>
+</div></header>
+<main>
+<section class="hero">
+<div class="scene"></div>
+<div class="wrap heroContent">
+<div class="intro">
+<h1>Компьютеры<br>под ваши задачи<span>.</span></h1>
+<p>Собираем ПК на заказ, тестируем под нагрузкой<br class="wide"> и даём гарантию до 3 лет.</p>
+<div class="actions"><button class="btn primary" data-do="category" data-id="1"><i data-icon="pc"></i>Готовые ПК</button><button class="btn glass" data-do="category" data-id="0"><i data-icon="grid"></i>В каталог</button></div>
+</div>
+<button hidden class="spot" data-do="info"><i data-icon="plus"></i><span id="spotName"></span></button>
+</div></section>
+<section class="wrap section" id="catalog">
+<div class="bar"><h2>Каталог <small id="count"></small></h2>
+<div class="controls"><button class="btn filter" data-do="filters"><i data-icon="sliders"></i>Фильтры<b hidden id="active"></b></button>
+<label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="Сортировка"><option value="popular">По популярности</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="new">Сначала новые</option></select><i data-icon="down"></i></label></div></div>
+<div id="tabs"></div><div id="chips"></div>
+<div class="grid" id="grid"></div>
+<button class="btn more" data-do="more" id="more">Показать ещё <i data-icon="down"></i></button>
+</section>
+<section class="wrap section" id="builder">
+<h2>Конфигуратор ПК</h2><p class="lead">Выберите пять компонентов. Плату и охлаждение подберём под процессор.</p>
+<div class="config"><div id="parts"></div><aside id="estimate" aria-live="polite"></aside></div>
+</section>
+<section class="wrap section" id="about"><h2>Как мы работаем</h2>
+<div class="steps">
+<article><i data-icon="wrench"></i><h3>Собираем</h3><p>Уточняем задачи и бюджет, согласуем детали и цену. Устанавливаем компоненты и аккуратно укладываем кабели.</p></article>
+<article><i data-icon="pulse"></i><h3>Проверяем</h3><p>Тестируем процессор, видеокарту и память под нагрузкой. Проверяем температуры и настраиваем вентиляторы.</p></article>
+<article><i data-icon="truck"></i><h3>Доставляем</h3><p>Фиксируем детали внутри корпуса и упаковываем ПК. Можно забрать сборку в мастерской или заказать доставку по России.</p></article>
+<article><i data-icon="shield"></i><h3>Гарантия и поддержка</h3><p>Даём до 3 лет гарантии на готовые ПК. Если что-то пошло не так, напишите нам в Telegram. Поможем с настройкой или примем компьютер на диагностику.</p></article>
+</div></section>
+<section class="wrap section" id="reviews"><h2>Сборки и отзывы</h2><div id="examples"></div></section>
+</main>
+<footer id="contacts"><div class="wrap">
+<div class="foot"><div><div id="mark"></div><p>Компьютеры и комплектующие</p></div><div><h3>Портфолио</h3><div id="contact"></div></div><div><h3>Мастерская</h3><p id="address"></p><p id="hours"></p></div></div>
+<div class="fine">© 2026 VOLT <span>Сборка ПК на заказ · Доставка по России</span></div></div></footer>
+<dialog id="panel" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
