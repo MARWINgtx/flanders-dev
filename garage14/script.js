@@ -12,6 +12,7 @@ const studio = {
 const classes = ['Седан', 'Кроссовер', 'Внедорожник'];
 // В каждой строке три цены в рублях в порядке классов выше.
 // Время — от и до в рабочих часах. Один рабочий день равен 10 часам.
+const servicePhotos = ['polishing','ceramic','protection','cleaning','soundproofing','dechrome'];
 const services = [
   { title: 'Полировка кузова', prices: [12000, 15000, 18000], time: [6, 10],
     text: 'Убираем мелкие царапины и следы моек, возвращаем глубину цвета и блеск лака.' },
@@ -100,7 +101,7 @@ function carArt(shape, id) {
 
 $('#service-grid').innerHTML = services.map((s, i) => `
   <article class="service">
-    <div class="service-visual"><div class="detail-image image-${i}" aria-hidden="true"></div></div>
+    <div class="service-visual"><img width="1086" height="714" src="${servicePhotos[i]}.jpg" alt="${esc(s.title)}"></div>
     <div class="service-info">
       <small>УСЛУГИ　 /　 0${i+1} — 06</small><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
       <div class="service-line">
@@ -163,7 +164,7 @@ function renderWorks(category) {
   const items = category==='Все' ? works : works.filter(w=>w.category===category);
   $('#gallery').innerHTML = items.map((w,i) => `
     <article class="work">
-      <div class="model detail-image image-${[2,1,3,5,0,3][works.indexOf(w)]} work-${works.indexOf(w)}"></div>
+      <div class="model"><img src="${['protection','ceramic','cleaning','dechrome','rim','seat'][works.indexOf(w)]}.jpg?v=4" alt="${esc(w.job)}"></div>
       <div class="work-info"><span>${esc(w.category)}</span><h3>${esc(w.car)}</h3><p>${esc(w.job)}</p></div>
     </article>`).join('');
   $$('#gallery .model').forEach((holder,i) => {
@@ -411,7 +412,7 @@ function opener(t){
  const intro=fade(0,.35,t);
  front.inert=intro>.7;
  move(front,0,-intro*73);
- move(heroImg,0,9*intro,1+.21*intro);
+ move(heroImg,0,5*intro);
  alpha(front,1-fade(.13,.35,t));
  alpha(footnote,1-fade(.02,.16,t));
  alpha(introTitle,1-fade(.09,.24,t));
@@ -428,7 +429,7 @@ function opener(t){
  const grow=fade(.56,.94,t);
  iris.style.transform='scale('+(.018+.982*grow)+')';
  alpha(iris,fade(.56,.62,t));
- seam.style.transform='scale('+(1.22-.22*grow)+')';
+ seam.style.transform='scale('+(1.03-.03*grow)+')';
 }
 function processAt(t){
  const n=t*2.85-.40;
@@ -439,7 +440,7 @@ function processAt(t){
   if(!visible)return;
   const enter=i===0?1:fade(-.7,-.29,d),exit=i===2?0:fade(.29,.7,d);
   alpha(el,i===0?1:enter);
-  el.style.setProperty('--zoom',1.09-.12*d);
+  el.style.setProperty('--zoom',1);
   const pose=1-enter-exit;
   move(el.querySelector('.still'),0,pose*17,1-.08*Math.abs(pose));
   const copy=el.querySelector('.copy');
@@ -447,30 +448,35 @@ function processAt(t){
   alpha(copy,(i===0?1:fade(-.52,-.22,d))*(i===2?1:1-fade(.23,.52,d)));
  });
 }
-let currentPanel=0;
+let currentPanel=-1;
 function catalogAt(t){
  const offset=t*5.65-.325;
  const active=Math.min(5,Math.max(0,Math.round(offset)));
+ if(active===currentPanel)return;
+ const previous=currentPanel;
  currentPanel=active;
  prev.disabled=active===0;
  next.disabled=active===panels.length-1;
  panels.forEach((el,i)=>{
-  const d=offset-i,visible=Math.abs(d)<1.001;
-  el.style.visibility=visible?'visible':'hidden';
+  el.style.visibility=i===active?'visible':'hidden';
   el.inert=i!==active;
-  if(!visible)return;
-  const come=i===0?1:fade(-.93,-.07,d);
-  const go=i===5?0:fade(.07,.93,d);
-  const cover=el.querySelector('.service-visual');
-  el.style.background='transparent';
-  cover.style.clipPath='inset('+100*(1-come)+'% 0 0)';
-  const pic=el.querySelector('.detail-image');
-  move(pic,0,14*(1-come-go),1.01+.29*(1-come+go));
-  const copy=el.querySelector('.service-info');
-  copy.style.translate='0 '+((1-come-go)*17)+'%';
-  copy.style.visibility=i===active?'inherit':'hidden';
-  alpha(copy,1-.6*fade(.18,.5,Math.abs(d)));
+  for(const node of el.querySelectorAll('.service-visual,.service-info')){
+   node.getAnimations().forEach(animation=>animation.cancel());
+  }
  });
+ if(previous<0)return;
+ // Finish a wipe even if the user stops between two scroll positions.
+ const dir=active>previous?1:-1;
+ const timing={duration:playing?300:420,easing:'cubic-bezier(.22,.74,.18,1)'};
+ const coverAt=i=>panels[i].querySelector('.service-visual');
+ coverAt(previous).animate([{visibility:'visible',zIndex:0},{visibility:'visible',zIndex:0}],timing);
+ coverAt(active).animate([
+  {clipPath:dir>0?'inset(100% 0 0)':'inset(0 0 100%)',zIndex:1},
+  {clipPath:'inset(0)',zIndex:1}
+ ],timing);
+ panels[active].querySelector('.service-info').animate([
+  {opacity:.25,translate:'0 '+dir*18+'px'},{opacity:1,translate:'0 0'}
+ ],timing);
 }
 const prev=$('#prev-service'),next=$('#next-service');
 function seekService(direction){
@@ -491,7 +497,7 @@ catalog.addEventListener('touchend',e=>{
 },{passive:true});
 function overheadAt(t){
  const fly=fade(.02,.87,t);
- move(bird,0,(1-fly)*8,1.18+.08*fly);
+ move(bird,0,(.5-fly)*5,.96+.04*fly);
  alpha(bird,Math.min(fade(.03,.38,t),1-fade(.58,.98,t)));
  alpha(birdTitle,1-.98*fade(.01,.3,t)+.98*fade(.65,.97,t));
 }
@@ -516,13 +522,13 @@ function render(y){
  }
  const m=between(lines._top-height,lines._top+height,y);
  if(m>0&&m<1){
-  move(wheel,0,-16*m);
+  move(wheel,0,(.5-m)*6);
   lines.style.backgroundPosition=(100-100*fade(.1,.6,m))+'% 0';
  }
  for(const [el,img,title] of endScenes){
   const p=between(el._top-height,el._top+height,y);
   if(p===0||p===1)continue;
-  move(img,0,(p-.5)*16,1.09);
+  move(img,0,(p-.5)*8);
   alpha(title,fade(.06,.43,p));
   title.style.translate='0 '+((1-fade(.03,.55,p))*34)+'%';
  }
@@ -541,6 +547,7 @@ addEventListener('resize',layout);
 addEventListener('pageshow',layout);
 new ResizeObserver(layout).observe(document.querySelector('main'));
 reduced.addEventListener('change',()=>{
+ currentPanel=-1;
  for(const el of $$('main [style],footer [style]'))el.removeAttribute('style');
  for(const el of [front,...steps,...panels])el.inert=false;
  layout();
