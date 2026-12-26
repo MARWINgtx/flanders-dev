@@ -129,7 +129,7 @@ function update() {
     button.setAttribute('aria-pressed', String(on));
     button.setAttribute('aria-label', (on?'Убрать из расчёта':'Добавить в расчёт')+' — '+services[i].title);
     button.title = button.getAttribute('aria-label');
-    button.innerHTML = icon(on?'tick':'plus');
+    button.innerHTML = icon(on?'tick':'plus') + (on?'В расчёте':'В расчёт');
   });
   $('#selection').hidden = !chosen.length;
   $('#selection-text').textContent = `Выбрано услуг: ${chosen.length} · ${car} · ${rubles(price)}`;
@@ -163,7 +163,7 @@ function renderWorks(category) {
   const items = category==='Все' ? works : works.filter(w=>w.category===category);
   $('#gallery').innerHTML = items.map((w,i) => `
     <article class="work">
-      <div class="model">${carArt(w.shape,'car'+i)}</div>
+      <div class="model detail-image image-${[2,1,3,5,0,3][works.indexOf(w)]}"></div>
       <div class="work-info"><span>${esc(w.category)}</span><h3>${esc(w.car)}</h3><p>${esc(w.job)}</p></div>
     </article>`).join('');
   $$('#gallery .model').forEach((holder,i) => {
@@ -359,4 +359,47 @@ form.addEventListener('submit',async e=>{
     $('#send').textContent = 'Отправить заявку';
   }
 });
-
+
+
+const slides = Array.from($$('.service'));
+let activeService = 0;
+function selectService(index) {
+ activeService=(index+slides.length)%slides.length;
+ slides.forEach((s,i)=>s.hidden=activeService!==i);
+ $('#page').textContent=String(activeService+1).padStart(2,'0')+' / 06';
+}
+selectService(0);
+$('#prev-service').onclick=()=>selectService(activeService-1);
+$('#next-service').onclick=()=>selectService(activeService+1);
+const panel=$('#service-grid');
+let startPoint;
+panel.addEventListener('touchstart',e=>startPoint=e.touches[0],{passive:true});
+panel.addEventListener('touchend',e=>{
+ if(!startPoint)return;
+ const x=e.changedTouches[0].clientX-startPoint.clientX;
+ const y=e.changedTouches[0].clientY-startPoint.clientY;
+ if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)selectService(activeService-Math.sign(x));
+ startPoint=null;
+},{passive:true});
+const seq=$('.sequence'), still=matchMedia('(prefers-reduced-motion: reduce)');
+let pending=false;
+function paint(){
+ pending=false;
+ const rect=seq.getBoundingClientRect();
+ const progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,rect.height-innerHeight)));
+ $('.header').classList.toggle('dark',scrollY>45);
+ if(still.matches)return;
+ seq.style.setProperty('--p',progress);
+ if(scrollY<=innerHeight*1.25) $('.cars').style.transform='scale('+(1+.09*scrollY/innerHeight)+')';
+}
+function scheduleFrame(){if(!pending){pending=true;requestAnimationFrame(paint)}}
+addEventListener('scroll',scheduleFrame,{passive:true});
+addEventListener('resize',scheduleFrame);
+still.addEventListener('change',scheduleFrame);
+paint();
+const enters=new IntersectionObserver(entries=>{
+ for(const item of entries)if(item.isIntersecting){
+  item.target.classList.add('in');enters.unobserve(item.target);
+ }
+},{threshold:.12});
+for(const el of $$('.intro h2,.wheel,.section h2,.steps li')){el.classList.add('reveal');enters.observe(el)}

@@ -506,3 +506,5 @@ html:has(.studio){background:#f4e7ca;color-scheme:light}
 @media(max-width:650px){.stripe{width:30cqw;transform:translateX(-50%) skewX(-22deg)}.downlink{min-height:36px;padding:0 13px}.studio .folio h1 svg{width:97%}}
 @media(prefers-reduced-motion:reduce){.stripe{animation:none}}
 @media(max-width:650px){.stripe{top:12%;bottom:9%}}
+
+.studio .print-pc img{object-fit:cover;object-position:86% 50%;transform:none;mix-blend-mode:normal;filter:none;mask-image:linear-gradient(transparent,#000 18% 68%,transparent 89%)}.studio .print-pc svg{--a:#ff792c;top:76%}.studio .print-pc span{background:#140e0b}
