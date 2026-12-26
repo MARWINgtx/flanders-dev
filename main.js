@@ -142,7 +142,7 @@ function studio(){
    const k=i/n,amp=Math.sin(k*Math.PI)**.65;
    const a=amp*h*(.08+.22*(.5+.5*Math.sin(i*.39+time))+.12*(.5+.5*Math.cos(i*1.25-time*1.6)));
    const x=(i+.5)*w/n,y=h*(.5+.05*Math.sin(i*.2-time));
-   ctx.strokeStyle=i%6===0?'#d8ff66':'#fff';
+   ctx.strokeStyle=i%6===0?'#ffbd26':'#fff1d2';
    ctx.beginPath();ctx.moveTo(x,y-a);ctx.lineTo(x,y+a);ctx.stroke();
   }
  }
@@ -164,99 +164,91 @@ function studio(){
  document.addEventListener('visibilitychange',()=>setWave(playing));
  render();
 
- // A trefoil sampled along its tangent frame. The two procedural modes
- // share the projected geometry, while the original chrome stays intact.
- const scene=$('.scene'),grab=$('.grab'),plate=$('.plate'),img=$('.plate img');
- const canvas=$('.scene canvas'),pen=canvas.getContext('2d');
- const tau=2*Math.PI,cos=Math.cos,sin=Math.sin;
- function knot(t){return [(2+cos(3*t))*cos(2*t),(2+cos(3*t))*sin(2*t),sin(3*t)]}
- const rings=Array.from({length:138},(_,i)=>{
-  const t=tau*i/138,p=knot(t),q=knot(t+.001);
-  let [x,y,z]=q.map((v,k)=>v-p[k]);
-  const l=Math.hypot(x,y,z);
-  x/=l;y/=l;z/=l;
-  const r=Math.hypot(x,y),u=-y/r,v=x/r;
-  return Array.from({length:20},(_,j)=>{
-   const a=tau*j/20,c=.51*cos(a),s=.51*sin(a);
-   return [p[0]+c*u-s*z*v,p[1]+c*v+s*z*u,p[2]+s*r];
-  });
+ // Project wheel. Each print has two positions on a ten-slot ring.
+ const ring=$('.rotary'), leaves=all('.leaf'), openPrint=$('#openPrint'), pause=$('#pauseSpin');
+ const copies=leaves.map(el=>{
+   const copy=el.cloneNode(true);
+   copy.tabIndex=-1;copy.setAttribute('aria-hidden','true');
+   $('.spokes').append(copy);return copy;
  });
- let angle=0,tilt=0,tx=0,ty=0,mode=0,raf=0,drag=null;
- function paint(){
-  const w=canvas.width,h=canvas.height;
-  if(!mode||!w||!h)return;
-  pen.clearRect(0,0,w,h);
-  const a=angle*.014+.38,b=tilt*.018+.6,ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
-  const points=rings.map(ring=>ring.map(([x,y,z])=>{
-   const X=x*ca-z*sa,Z=x*sa+z*ca,Y=y*cb-Z*sb,D=y*sb+Z*cb;
-   const f=h*.125*12/(12-D);
-   return [w*.5+X*f,h*.5+Y*f,D];
-  }));
-  pen.lineWidth=Math.max(.85,w/1150);
-  points.forEach((ring,i)=>{
-   pen.strokeStyle='rgba(192,255,56,'+(.45+ring[0][2]*.115)+')';
-   pen.beginPath();
-   ring.forEach(([x,y,z],j)=>{
-    if(mode===1){pen.lineTo(x,y);return}
-    const size=w*(.0013+.002*(.5+.5*cos(i*.23+j*.5+a)))*(1+z*.18);
-    pen.fillStyle=z>1?'#fff':z>-.5?'#c0ff38':'#536538';
-    pen.fillRect(x-size/2,y-size/2,size,size);
+ const prints=leaves.concat(copies);
+ let place=0, pointer=null, offset=0, timer, stopped=!motion(), inView=false, hovering=false;
+ const mod=(value,n)=>((value%n)+n)%n;
+ function update(extra=0){
+   const active=mod(place,5), button=leaves[active];
+   prints.forEach((el,i)=>{
+     const x=mod(i-place+5,10)-5;
+     el.style.setProperty('--pos',x-extra);
+     el.style.zIndex=String(10-Math.round(Math.abs(x-extra)*2));
+     el.style.visibility=Math.abs(x-extra)>3.6?'hidden':'visible';
+     el.toggleAttribute('data-current',x===0);
+     el.tabIndex=x===0?0:-1;
+     el.setAttribute('aria-hidden',String(Math.abs(x)>2));
    });
-   if(mode===1){pen.closePath();pen.stroke()}
-  });
+   if(openPrint.textContent!==button.dataset.name+' ↗'){
+     openPrint.textContent=button.dataset.name+' ↗';
+     openPrint.href=button.dataset.url;
+     if(motion())openPrint.animate([{transform:'translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:280});
+   }
  }
- function tick(){
-  raf=0;
-  const f=motion() ? .17 : 1;
-  angle+=(tx-angle)*f;tilt+=(ty-tilt)*f;
-  if(mode)paint();
-  else img.style.transform='translate3d('+Math.sin(angle*.026)*2+'%,'+Math.sin(tilt*.02)*1+'%,0) rotate('+(Math.sin(angle*.026)*5)+'deg)';
-  if(Math.abs(tx-angle)+Math.abs(ty-tilt)>.05)wake();
+ function schedule(){
+   clearTimeout(timer);
+   if(!stopped&&!hovering&&inView&&!document.hidden&&pointer===null&&!ring.matches(':focus-within'))
+     timer=setTimeout(()=>moveBy(-1),3500);
  }
- function wake(){if(!raf)raf=requestAnimationFrame(tick)}
- function selectMode(delta){
-  mode=(mode+delta+3)%3;
-  plate.hidden=!!mode;canvas.hidden=!mode;
-  $('#mode').value=['01 / Хром','02 / Каркас','03 / Частицы'][mode];
-  if(mode)fit(canvas);
-  wake();
-  if(motion())(mode?canvas:plate).animate([{opacity:0},{opacity:1}],{duration:230});
+ function moveBy(step){
+   place+=step;
+   update();
+   schedule();
  }
- $('#prev').onclick=()=>selectMode(-1);
- $('#next').onclick=()=>selectMode(1);
- new ResizeObserver(()=>{if(mode){fit(canvas);wake()}}).observe(scene);
- canvas.hidden=true;
- grab.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  grab.setPointerCapture(e.pointerId);
-  scene.classList.add('used');
-  drag={x:e.clientX,y:e.clientY,a:tx,b:ty};
+ function playback(){
+   $('.folio').classList.toggle('still',stopped);
+   pause.textContent=stopped?'▶':'Ⅱ';
+   pause.setAttribute('aria-label',stopped?'Запустить анимацию':'Приостановить анимацию');
+   schedule();
+ }
+ pause.onclick=()=>{stopped=!stopped;playback()};
+ reduced.onchange=()=>{stopped=!motion();if(stopped)setWave(false);playback()};
+ $('.backward').onclick=()=>moveBy(-1);
+ $('.forward').onclick=()=>moveBy(1);
+ prints.forEach((el,i)=>el.onclick=e=>{
+   if(e.detail&&Math.abs(offset)>6)return;
+   const step=mod(i-place+5,10)-5;
+   if(!step)openPrint.click();else moveBy(step);
+ });
+ ring.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();moveBy(e.key==='ArrowRight'?1:-1);
+   if(e.target.closest('.leaf'))prints[mod(place,10)].focus({preventScroll:true});
  };
- grab.onpointermove=e=>{
-  if(!e.isPrimary)return;
-  if(drag){
-   tx=drag.a+(e.clientX-drag.x)*.58;
-   ty=drag.b+(e.clientY-drag.y)*.5;
-  }else if(e.pointerType==='mouse'&&motion()){
-   tx=(e.offsetX/grab.clientWidth-.5)*68;ty=(e.offsetY/grab.clientHeight-.5)*50;
-  }else return;
-  wake();
+ ring.onpointerdown=e=>{
+   if(e.button||!e.isPrimary||e.target.closest('.readout'))return;
+   pointer=e.pointerId;offset=0;
+   e.target.setPointerCapture(pointer);
+   const start=e.clientX,unit=leaves[0].offsetWidth;
+   clearTimeout(timer);
+   ring.onpointermove=ev=>{
+     if(ev.pointerId!==pointer)return;
+     offset=ev.clientX-start;
+     if(Math.abs(offset)>6){
+       ring.setPointerCapture(pointer);
+       ring.classList.add('dragging');
+       update(Math.max(-2,Math.min(2,-offset/unit)));
+     }
+   };
+   function finish(ev){
+     if(ev.pointerId!==pointer)return;
+     pointer=null;ring.onpointermove=null;ring.classList.remove('dragging');
+     moveBy(ev.type==='pointercancel'||Math.abs(offset)<unit*.16?0:-Math.sign(offset)*(Math.abs(offset)>unit*1.35?2:1));
+   }
+   ring.onpointerup=ring.onpointercancel=finish;
  };
- grab.onpointerup=e=>{
-  if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)selectMode(1);
-  drag=null;
- };
- grab.onlostpointercapture=grab.onpointercancel=()=>{drag=null};
- grab.onpointerleave=()=>{if(!drag&&!mode){tx=ty=0;wake()}};
- grab.onkeydown=e=>{
-  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
-  e.preventDefault();
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft')tx+=e.key==='ArrowRight'?25:-25;
-  else ty+=e.key==='ArrowUp'?-25:25;
-  wake();
- };
- grab.onclick=e=>{if(!e.detail)selectMode(1)};
- reduced.onchange=()=>{if(!motion()){setWave(false);tx=ty=0;wake()}};
+ ring.onpointerenter=e=>{hovering=e.pointerType==='mouse';schedule()};
+ ring.onpointerleave=()=>{hovering=false;schedule()};
+ ring.onfocusin=schedule;ring.onfocusout=()=>requestAnimationFrame(schedule);
+ document.addEventListener('visibilitychange',schedule);
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule()}).observe(ring);
+ update();playback();
  const reveal=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
    reveal.unobserve(entry.target);
