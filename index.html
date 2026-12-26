@@ -1,212 +1,82 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flanders Dev — веб-дизайн и разработка</title>
-<meta name="description" content="Портфолио Flanders Dev. Лендинги, интернет-магазины, веб-приложения и редизайн сайтов.">
-<meta name="theme-color" content="#090a0b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="main.css">
-<link rel="stylesheet" href="main.css?v=2">
-<script defer src="main.js"></script>
-</head>
-<body id="top">
-<header>
-  <div class="wrap head">
-    <a class="brand" href="./" aria-label="Flanders Dev, главная"><img src="mark.svg" width="36" height="34" alt="">Flanders Dev</a>
-    <nav id="nav" aria-label="Навигация">
-      <a href="#projects">Проекты</a>
-      <a href="#services">Услуги</a>
-      <a href="#about">Обо мне</a>
-    </nav>
-    <button type="button" class="outline contact">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.8 8.8 0 0 1-9 8.6q-2.2 0-4.1-.9L3 21l1.5-4.8A8 8 0 0 1 3 11.6a9 8.6 0 1 1 18 0Z"></path><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4"></path></svg>
-      Обсудить проект
-    </button>
-    <button type="button" class="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"></path></svg>
-    </button>
-  </div>
-</header>
-
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flanders Dev — веб-дизайн и разработка</title><meta name="description" content="Портфолио Flanders Dev. Лендинги, интернет-магазины и интерактивные интерфейсы. Откройте демо сайта VOLT и соберите свой компьютер."><meta name="theme-color" content="#090a0b">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="main.css?v=studio-gh1"><script defer src="main.js?v=studio-gh1"></script>
+</head><body id="top" class="studio">
+<header><div class="wrap head"><a class="brand" href="./" aria-label="Flanders Dev, главная"><img src="mark.svg" width="36" height="34" alt="">Flanders Dev</a>
+<nav id="nav" aria-label="Навигация"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#about">Обо мне</a></nav>
+<button class="outline contact">Обсудить проект <span aria-hidden="true">↗</span></button>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
+</div></header>
 <main class="wrap">
-  <section class="hero">
-    <div class="intro">
-      <div class="eyebrow"><i></i>Веб-дизайн и разработка</div>
-      <h1>Flanders Dev<span>.</span></h1>
-      <p>Создаю сайты для бизнеса — от&nbsp;лаконичных лендингов до&nbsp;интернет-магазинов и&nbsp;веб-приложений.</p>
-      <a class="primary" href="#projects">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.4"></rect><rect x="3" y="14" width="7" height="7" rx="1.4"></rect><rect x="14" y="3" width="7" height="7" rx="1.4"></rect><rect x="14" y="14" width="7" height="7" rx="1.4"></rect></svg>
-        Смотреть проекты
-      </a>
-    </div>
-    <div class="art"><img src="sculpture.png" fetchpriority="high" alt=""></div>
-  </section>
-
-  <section id="projects">
-    <div class="bar">
-      <h2>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke-width="3.3" stroke-linecap="butt"></path></svg>
-        Проекты
-      </h2>
-      <div class="controls">
-        <div class="select">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></svg>
-          <select aria-label="Категория проектов" id="filter">
-            <option value="all">Все категории</option>
-            <option value="shop">Интернет-магазины</option>
-            <option value="landing">Лендинги</option>
-            <option value="app">Веб-приложения</option>
-            <option value="redesign">Редизайн</option>
-          </select>
-        </div>
-        <div class="switch" role="group" aria-label="Вид проектов">
-          <button type="button" aria-label="Карточки" aria-pressed="true" data-view="cards">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.4"></rect><rect x="3" y="14" width="7" height="7" rx="1.4"></rect><rect x="14" y="3" width="7" height="7" rx="1.4"></rect><rect x="14" y="14" width="7" height="7" rx="1.4"></rect></svg>
-          </button>
-          <button type="button" aria-label="Список" aria-pressed="false" data-view="list">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div id="items">
-      <article data-category="shop">
-        <a class="cover" href="volt-project.html" aria-label="VOLT — смотреть кейс">
-          <div class="logotype">
-            <svg viewBox="0 0 156 36" fill="currentColor" aria-hidden="true"><path fill="var(--a)" d="M0 2h11l7 22L33 2h13L22 35H11zm15 0h13l-9 13z"></path><path fill-rule="evenodd" d="M55 2H76Q85 2 83 11L80 26Q78 35 69 35H48Q39 35 41 26L44 11Q46 2 55 2ZM57 10Q54 10 54 13L52 24Q51 27 54 27H67Q70 27 70 24L72 13Q73 10 70 10ZM91 2H102L97 26H117L115 35H84ZM116 2H155L153 11H139L134 35H123L128 11H114Z"></path></svg>
-          </div>
-          <h3>Магазин компьютеров <br>с конфигуратором ПК</h3>
-          <span class="view">Смотреть кейс</span>
-        </a>
-        <div class="caption">
-          <a href="volt-project.html"><strong>VOLT</strong> <span>Интернет-магазин</span></a>
-          <a class="outline" href="volt/index.html">Открыть демо</a>
-        </div>
-      </article>
-
-      <article data-category="landing">
-        <a class="cover garage" href="garage14/index.html">
-          <strong>ГАРАЖ 14</strong>
-          <h3>Студия детейлинга <br>с расчётом стоимости услуг</h3>
-        </a>
-        <div class="caption">
-          <a href="garage14/index.html"><strong>Гараж 14</strong> <span>Лендинг</span></a>
-          <a class="outline" href="garage14/index.html">Открыть демо</a>
-        </div>
-      </article>
-
-      <article data-category="app">
-        <a class="cover perelet" href="perelet/index.html">
-          <strong>Перелёт</strong>
-          <h3>Поиск авиабилетов <br>с выбором тарифа</h3>
-        </a>
-        <div class="caption">
-          <a href="perelet/index.html"><strong>Перелёт</strong> <span>Веб-приложение</span></a>
-          <a class="outline" href="perelet/index.html">Открыть демо</a>
-        </div>
-      </article>
-
-      <article data-category="redesign" class="system-case">
-        <a class="cover system" href="system/index.html">
-          <strong>ТК Система</strong>
-          <h3>Контейнерные перевозки <br>с калькулятором доставки</h3>
-        </a>
-        <div class="caption">
-          <a href="system/index.html"><strong>ТК Система</strong> <span>Редизайн реального сайта</span></a>
-          <a class="outline" href="system/index.html">Открыть демо</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="services" class="split">
-    <h2>
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke-width="3.3" stroke-linecap="butt"></path></svg>
-      Услуги
-    </h2>
-    <div class="accordion">
-      <details open>
-        <summary>Лендинги</summary>
-        <p>Выстраиваю страницу вокруг одного предложения. Показываю продукт, отвечаю на вопросы покупателей и делаю форму заявки.</p>
-      </details>
-      <details>
-        <summary>Интернет-магазины</summary>
-        <p>Проектирую каталог, фильтры, карточки товаров и корзину. Для сложного продукта могу добавить калькулятор или подбор комплектующих.</p>
-      </details>
-      <details>
-        <summary>Веб-приложения</summary>
-        <p>Создаю интерактивные интерфейсы: сервисы поиска, калькуляторы, личные кабинеты и фильтры с мгновенным откликом на любых экранах.</p>
-      </details>
-      <details>
-        <summary>Редизайн сайтов</summary>
-        <p>Разбираю, где посетителю сложно найти товар или оставить заявку. Обновляю структуру, навигацию и оформление страниц для компьютера и телефона.</p>
-      </details>
-    </div>
-  </section>
-
-  <section id="about" class="split">
-    <h2>
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke-width="3.3" stroke-linecap="butt"></path></svg>
-      Обо мне
-    </h2>
-    <div class="bio">
-      <p>Меня зовут Александр. Flanders — мой псевдоним. Я веб-дизайнер и разработчик.</p>
-      <p>Создаю лендинги, интернет-магазины и веб-приложения. Сначала продумываю, как человек решит свою задачу на сайте, затем рисую интерфейс и пишу код.</p>
-      <p>Например, для магазина VOLT я сделал конфигуратор компьютера. Если выбранные детали несовместимы, он сразу объясняет, что нужно заменить и почему.</p>
-      <a class="textlink" href="volt/index.html#builder">Попробовать конфигуратор</a>
-    </div>
-  </section>
-</main>
-
-<footer class="wrap">
-  <div class="final">
-    <h2>Есть идея для сайта<span>?</span></h2>
-    <button type="button" class="primary contact">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.8 8.8 0 0 1-9 8.6q-2.2 0-4.1-.9L3 21l1.5-4.8A8 8 0 0 1 3 11.6a9 8.6 0 1 1 18 0Z"></path><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4"></path></svg>
-      Обсудить проект
-    </button>
-  </div>
-  <div class="base">
-    <a class="brand" href="./" aria-label="Flanders Dev, главная"><img src="mark.svg" width="36" height="34" alt="">Flanders Dev</a>
-    <span>© 2026</span>
-    <div class="links" id="footer-links" hidden></div>
-    <a href="#top">Наверх</a>
-  </div>
-</footer>
-
+<section class="stage" aria-label="Студия Flanders Dev">
+<div class="copy">
+<p class="label"><i></i>Веб-дизайн и разработка</p>
+<h1>Flanders<br>Dev<span>.</span></h1>
+<p class="lead">Создаю сайты для бизнеса — от лаконичных лендингов до интернет-магазинов.</p>
+<a class="primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
+</div>
+<div class="lab">
+<div class="scene" role="group" aria-label="Интерактивная скульптура">
+<div class="mesh"></div>
+<svg class="orbit" aria-hidden="true" viewBox="0 0 640 520">
+<g transform="rotate(-27 320 260)" fill="none" stroke="currentColor">
+<ellipse cx="320" cy="260" rx="340" ry="155" stroke-opacity=".46"/>
+<ellipse cx="320" cy="260" rx="354" ry="168" stroke-dasharray="1 9" stroke-opacity=".42"/>
+<circle cx="23" cy="184.5" r="5" fill="currentColor"/>
+<circle cx="626" cy="327.5" r="4" fill="currentColor"/>
+</g></svg>
+<div class="plate"><img src="sculpture.png" fetchpriority="high" alt=""></div>
+<canvas aria-hidden="true"></canvas>
+<button class="grab" aria-describedby="hint" aria-label="Нажмите для смены режима. Для поворота перетаскивайте мышью или используйте стрелки" title="Перетащите или нажмите"></button>
+<svg class="orbit front" aria-hidden="true" viewBox="0 0 640 520"><g transform="rotate(-27 320 260)" fill="none" stroke="currentColor"><path d="M-20 260a340 155 0 0 0 680 0" opacity=".74"/><circle cx="468" cy="399.5" r="6" fill="currentColor"/></g></svg>
+<span aria-hidden="true" class="cross tl">+</span><span aria-hidden="true" class="cross br">+</span>
+</div>
+<div id="hint">Потяните или нажмите</div><div class="deck"><button id="prev" aria-label="Предыдущий режим">←</button><output id="mode" aria-live="polite">01 / Хром</output><button id="next" aria-label="Следующий режим">→</button></div>
+</div>
+</section>
+<section id="projects" class="gallery">
+<div class="sectionhead"><h2><i class="spark" aria-hidden="true"></i>Проекты<sup id="count" aria-live="polite">05</sup></h2><div class="switch" role="group" aria-label="Вид проектов"><button aria-label="Карточки" aria-pressed="true" data-view="cards"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg></button><button aria-label="Список" aria-pressed="false" data-view="list"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></div>
+<div class="filters" role="group" aria-label="Категории проектов"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="shop" aria-pressed="false">Интернет-магазины</button><button data-filter="landing" aria-pressed="false">Лендинги</button><button data-filter="app" aria-pressed="false">Веб-приложения</button><button data-filter="redesign" aria-pressed="false">Редизайн</button></div><div id="items">
+<article data-category="shop" class="work volt">
+<div class="poster"><a href="volt-project.html" aria-label="VOLT — смотреть кейс"><div class="word" aria-hidden="true"><div class="logotype"><svg viewBox="0 0 156 36" fill="currentColor" aria-hidden="true"><path fill="var(--a)" d="M0 2h11l7 22L33 2h13L22 35H11zm15 0h13l-9 13z"/><path fill-rule="evenodd" d="M55 2H76Q85 2 83 11L80 26Q78 35 69 35H48Q39 35 41 26L44 11Q46 2 55 2ZM57 10Q54 10 54 13L52 24Q51 27 54 27H67Q70 27 70 24L72 13Q73 10 70 10ZM91 2H102L97 26H117L115 35H84ZM116 2H155L153 11H139L134 35H123L128 11H114Z"/></svg></div></div><span class="corner">↗</span></a>
+</div>
+<div class="info"><div><small>Интернет-магазин</small><h3><a href="volt-project.html">VOLT</a></h3><p>Магазин компьютеров с конфигуратором ПК</p></div>
+<div class="go"><a href="volt-project.html">Кейс ↗</a><a href="volt/index.html">Открыть демо ↗</a></div></div></article>
+<article data-category="landing" class="work garage">
+<div class="poster"><a href="garage14/index.html" aria-label="Гараж 14 — Открыть демо"><div class="word" aria-hidden="true">ГАРАЖ 14</div><span class="corner">↗</span></a>
+</div>
+<div class="info"><div><small>Лендинг</small><h3><a href="garage14/index.html">Гараж 14</a></h3><p>Студия детейлинга с расчётом стоимости услуг</p></div>
+<div class="go"><a href="garage14/index.html">Открыть демо ↗</a></div></div></article>
+<article data-category="app" class="work music">
+<div class="poster"><a href="https://t.me/TogetherMusicRoomBot" aria-label="Together Music Room Bot — Открыть бота"><canvas id="wave" aria-hidden="true"></canvas><span class="handle">@TogetherMusicRoomBot</span><div class="word" aria-hidden="true">Together<br>Music</div><span class="corner">↗</span></a>
+<button id="pulse" aria-pressed="false">▶ Визуализатор</button></div>
+<div class="info"><div><small>Веб-приложение / Telegram Mini App</small><h3><a href="https://t.me/TogetherMusicRoomBot">Together Music Room Bot</a></h3><p>Слушайте музыку синхронно с друзьями в общих комнатах.</p></div>
+<div class="go"><a href="https://t.me/TogetherMusicRoomBot">Открыть бота ↗</a></div></div></article>
+<article data-category="app" class="work perelet">
+<div class="poster"><a href="perelet/index.html" aria-label="Перелёт — Открыть демо"><div class="word" aria-hidden="true">Перелёт</div><span class="corner">↗</span></a>
+</div>
+<div class="info"><div><small>Веб-приложение</small><h3><a href="perelet/index.html">Перелёт</a></h3><p>Поиск авиабилетов с выбором тарифа</p></div>
+<div class="go"><a href="perelet/index.html">Открыть демо ↗</a></div></div></article>
+<article data-category="redesign" class="work system">
+<div class="poster"><a href="system/index.html" aria-label="ТК Система — Открыть демо"><div class="word" aria-hidden="true">ТК Система</div><span class="corner">↗</span></a>
+</div>
+<div class="info"><div><small>Редизайн реального сайта</small><h3><a href="system/index.html">ТК Система</a></h3><p>Контейнерные перевозки с калькулятором доставки</p></div>
+<div class="go"><a href="system/index.html">Открыть демо ↗</a></div></div></article></div></section><section id="services" class="desk"><h2><i class="spark" aria-hidden="true"></i>Услуги</h2><div class="bench"><div class="tools" role="group" aria-label="Направление работы"><button aria-pressed="true" aria-controls="sample0"><small>01</small>Лендинги<span>↗</span></button><button aria-pressed="false" aria-controls="sample1"><small>02</small>Интернет-магазины<span>↗</span></button><button aria-pressed="false" aria-controls="sample2"><small>03</small>Веб-приложения<span>↗</span></button><button aria-pressed="false" aria-controls="sample3"><small>04</small>Редизайн сайтов<span>↗</span></button></div><div class="samples"><div id="sample0" ><div class="mini landing-demo"><b>Форма<br>света<span>.</span></b><button id="design">Сменить стиль ↻</button></div><p>Выстраиваю страницу вокруг одного предложения. Показываю продукт, отвечаю на вопросы покупателей и делаю форму заявки.</p></div><div id="sample1" hidden><div class="mini shop-demo"><span>Клавиатура<br><b id="price">4 900 ₽</b></span><div><button aria-label="Убрать одну">−</button><output>1</output><button aria-label="Добавить одну">+</button></div></div><p>Проектирую каталог, фильтры, карточки товаров и корзину. Для сложного продукта могу добавить калькулятор или подбор комплектующих.</p></div><div id="sample2" hidden><div class="mini calc"><label for="hours">Вес посылки</label><output id="cost">6 кг × 120 ₽ = 720 ₽</output><input type="range" min="1" max="24" value="6" id="hours"></div><p>Создаю интерактивные интерфейсы — сервисы поиска, калькуляторы, личные кабинеты и фильтры с мгновенным откликом на любых экранах.</p></div><div id="sample3" hidden><div class="mini compare"><div>Форма света</div><div>Форма света<span>.</span></div><input aria-label="Сравнить до и после" type="range" value="50"><small>До ↔ После</small></div><p>Разбираю, где посетителю сложно найти товар или оставить заявку. Обновляю структуру, навигацию и оформление страниц для компьютера и телефона.</p></div></div></div></section><section id="about" class="split"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke-width="3.3" stroke-linecap="butt"/></svg>Обо мне</h2><div class="bio">
+<p>Меня зовут Александр. Flanders — мой псевдоним. Я веб-дизайнер и разработчик.</p>
+<p>Создаю лендинги, интернет-магазины и веб-приложения. Сначала продумываю, как человек решит свою задачу на сайте, затем рисую интерфейс и пишу код.</p><p>Например, для магазина VOLT я сделал конфигуратор компьютера. Если выбранные детали несовместимы, он сразу объясняет, что нужно заменить и почему.</p>
+<a class="textlink" href="volt/index.html#builder">Попробовать конфигуратор</a></div></section></main>
+<footer class="wrap"><div class="final"><h2>Есть идея для сайта<span>?</span></h2><button class="primary contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.8 8.8 0 0 1-9 8.6q-2.2 0-4.1-.9L3 21l1.5-4.8A8 8 0 0 1 3 11.6a9 8.6 0 1 1 18 0Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4"/></svg>Обсудить проект</button></div>
+<div class="channels"><a href="https://t.me/ned_flanders_s">Telegram @ned_flanders_s</a><a href="mailto:alexxanderwell@gmail.com">alexxanderwell@gmail.com</a></div><div class="base"><a class="brand" href="./" aria-label="Flanders Dev, главная"><img src="mark.svg" width="36" height="34" alt="">Flanders Dev</a><span>© 2026</span><a href="#top">Наверх</a></div></footer>
 <dialog id="brief" aria-labelledby="discussion">
-  <button type="button" class="close" aria-label="Закрыть">×</button>
-  <h2 id="discussion">Обсудить проект</h2>
-  <p id="brief-hint">Составьте короткий бриф и отправьте его мне — отвечу в ближайшее время.</p>
-  <form id="request">
-    <label>Что нужно сделать?
-      <select name="kind">
-        <option>Лендинг</option>
-        <option>Интернет-магазин</option>
-        <option>Веб-приложение</option>
-        <option>Редизайн сайта</option>
-        <option>Другой проект</option>
-      </select>
-    </label>
-    <label>Какая задача у сайта?
-      <textarea name="task" required rows="3" placeholder="Например, показать каталог мебели и принимать заявки на замер"></textarea>
-    </label>
-    <label>Бюджет и сроки <small>по желанию</small>
-      <input name="when" placeholder="Пока обсуждаем">
-    </label>
-    <div class="dialog-actions">
-      <button type="submit" class="primary">Скопировать бриф</button>
-      <a id="tg-direct" class="outline" target="_blank" rel="noopener" hidden>Написать в Telegram</a>
-    </div>
-    <p id="status" role="status"></p>
-    <textarea id="manual" hidden readonly aria-label="Готовый бриф"></textarea>
-  </form>
-</dialog>
-</body>
-</html>
+<button class="close" aria-label="Закрыть">×</button><h2 id="discussion">Обсудить проект</h2>
+<p>Составьте короткий бриф. Его можно скопировать или открыть в Telegram и отправить мне.</p>
+<form id="request">
+<label>Что нужно сделать?<select name="kind"><option>Лендинг</option><option>Интернет-магазин</option><option>Веб-приложение</option><option>Редизайн сайта</option><option>Другой проект</option></select></label>
+<label>Какая задача у сайта?<textarea name="task" required rows="3" placeholder="Например, показать каталог мебели и принимать заявки на замер"></textarea></label>
+<label>Бюджет и сроки <small>по желанию</small><input name="when" placeholder="Пока обсуждаем"></label>
+<button class="primary">Скопировать бриф</button>
+<a class="outline" id="tg-direct" href="https://t.me/ned_flanders_s" target="_blank" rel="noopener">Написать в Telegram ↗</a><p id="status" role="status"></p><textarea id="manual" hidden readonly aria-label="Готовый бриф"></textarea>
+</form></dialog>
+</body></html>
