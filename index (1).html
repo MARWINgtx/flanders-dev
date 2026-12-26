@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="Студия детейлинга Гараж 14. Полировка, керамика, защитная плёнка, химчистка, шумоизоляция и антихром. Рассчитайте стоимость и выберите дату визита.">
+  <title>Гараж 14 — детейлинг автомобилей</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Cpath%20d%3D%22M22%200%2041%2010.5V33.5L22%2044%203%2033.5V10.5Z%22%20fill%3D%22%2312b8ff%22%2F%3E%3Cpath%20d%3D%22M9%2016%2015%2012.5H18V31H13.5V18L9%2020.5ZM20%2024%2027%2012.5H33V24H35.5V27.5H33V31H28.7V27.5H20ZM24.3%2024H28.7V16.6Z%22%20fill%3D%22%2304111c%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="brand" viewBox="0 0 192 44">
+      <path d="M22 0 41 10.5V33.5L22 44 3 33.5V10.5Z" fill="var(--accent)"/>
+      <path d="M9 16 15 12.5H18V31H13.5V18L9 20.5ZM20 24 27 12.5H33V24H35.5V27.5H33V31H28.7V27.5H20ZM24.3 24H28.7V16.6Z" fill="var(--ink)" fill-rule="evenodd"/>
+      <g transform="translate(52 12)" fill="currentColor" fill-rule="evenodd">
+        <path d="M0 0H15V4.4H5V20H0Z"/>
+        <path d="M12 20 19 0H26L33 20H27.6L26.3 15.8H18.6L17.3 20ZM19.9 11.6H25L22.5 3.8Z"/>
+        <path d="M35 0H44Q52 0 52 7.1T44 14.2H40V20H35ZM40 4.2V10H44Q47 10 47 7.1T44 4.2Z"/>
+        <path d="M51 20 58 0H65L72 20H66.6L65.3 15.8H57.6L56.3 20ZM58.9 11.6H64L61.5 3.8Z"/>
+        <path d="M73 0H78.6L83 7.7H85V0H90V7.7H92L96.4 0H102L96 9.5 102.5 20H96.6L92 12H90V20H85V12H83L78.4 20H72.5L79 9.5Z"/>
+        <path d="M110 3.8 116.5 0H120V20H115V6L110 8.8ZM123 12.5 130.6 0H137V12.5H139.4V16.3H137V20H132.2V16.3H123ZM127.6 12.5H132.2V4.5Z"/>
+      </g>
+    </symbol>
+    <symbol id="calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.4"/><path d="M8 6h8v3H8zM8 13h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="location" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 3 5c0-1 1-2 2-2Z"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="wrap head">
+      <a class="brand" href="#top" aria-label="Гараж 14, главная"><svg aria-hidden="true"><use href="#brand"/></svg></a>
+      <nav id="menu" aria-label="Основное меню">
+        <a href="#services">Услуги</a>
+        <a href="#calculator-section">Калькулятор</a>
+        <a href="#works">Работы</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn main book-top" href="#booking">Записаться</a>
+      <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-car" aria-hidden="true"></div>
+      <div class="wrap hero-body">
+        <div class="pitch">
+          <h1 id="headline">Детейлинг<br>автомобилей<span>.</span></h1>
+          <p>Возвращаем блеск кузову, защищаем от сколов<br class="desktop"> и царапин, приводим в порядок салон.</p>
+          <div class="actions">
+            <a class="btn main" href="#calculator-section"><svg class="icon" aria-hidden="true"><use href="#calculator"/></svg>Посчитать стоимость</a>
+            <a class="btn outline" href="#services">Наши услуги</a>
+          </div>
+        </div>
+        <ul class="facts" aria-label="Студия в цифрах">
+          <li><b>5 лет</b><span>в детейлинге</span></li>
+          <li><b>1 200<em>+</em></b><span>автомобилей</span></li>
+          <li><b>до 5 лет</b><span>гарантии</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" class="wrap section" aria-labelledby="service-title">
+      <h2 id="service-title">Наши услуги</h2>
+      <div id="service-grid" class="grid"></div>
+      <div class="jump" id="selection" hidden>
+        <span id="selection-text" role="status"></span>
+        <a class="btn outline" href="#calculator-section">К расчёту</a>
+      </div>
+    </section>
+
+    <section id="calculator-section" class="band">
+      <div class="wrap section">
+        <h2>Калькулятор стоимости</h2>
+        <div class="estimate">
+          <div>
+            <fieldset>
+              <legend>Класс автомобиля</legend>
+              <div id="classes"></div>
+            </fieldset>
+            <fieldset class="choices">
+              <legend>Выберите услуги</legend>
+              <div id="checks"></div>
+            </fieldset>
+          </div>
+          <aside class="summary" aria-label="Предварительный расчёт">
+            <div class="summary-heading"><h3>Ваш расчёт</h3><button type="button" class="link" id="clear" hidden>Сбросить</button></div>
+            <div id="summary-body" aria-live="polite" aria-atomic="true"></div>
+            <button type="button" class="btn main" id="use-total" disabled>Записаться с этим расчётом</button>
+            <p class="hint">Точную стоимость и срок согласуем после осмотра автомобиля.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="wrap section" aria-labelledby="work-title">
+      <div class="section-row">
+        <h2 id="work-title">Наши работы</h2>
+        <div id="filters" role="group" aria-label="Виды работ"></div>
+      </div>
+      <div id="gallery" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="process" class="wrap section" aria-labelledby="process-title">
+      <h2 id="process-title">Как мы работаем</h2>
+      <ol class="steps">
+        <li><h3>Заявка и осмотр</h3><p>Обсуждаем ваши пожелания, осматриваем автомобиль и согласуем смету.</p></li>
+        <li><h3>Мойка и подготовка</h3><p>Моем кузов, удаляем стойкие загрязнения и готовим поверхности к работе.</p></li>
+        <li><h3>Основные работы</h3><p>Выполняем выбранные услуги. Любые изменения заранее обсуждаем с вами.</p></li>
+        <li><h3>Проверка и выдача</h3><p>Проверяем результат вместе с вами, выдаём гарантию и объясняем правила ухода.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" id="booking" aria-labelledby="booking-title">
+      <div class="wrap section appointment">
+        <div>
+          <h2 id="booking-title">Запись в студию</h2>
+          <p>Укажите удобную дату. Мы перезвоним, уточним детали и согласуем время визита.</p>
+          <a data-phone class="large-phone"></a>
+        </div>
+        <form id="request" novalidate>
+          <label>Имя<input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required maxlength="70"><small></small></label>
+          <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required><small></small></label>
+          <label class="full">Желаемая дата<input name="date" type="date" required><small></small></label>
+          <label class="full">Комментарий<textarea name="comment" rows="4" placeholder="Марка, модель и ваши пожелания" maxlength="1600"></textarea></label>
+          <button class="btn main full" id="send" type="submit">Отправить заявку</button>
+          <p id="form-note" class="hint full">Время визита подтвердим по телефону</p>
+          <p id="problem" role="alert" class="full" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contacts">
+        <a class="brand" href="#top" aria-label="Гараж 14, в начало"><svg aria-hidden="true"><use href="#brand"/></svg></a>
+        <span><svg class="icon"><use href="#location"/></svg><span id="address"></span></span>
+        <span><svg class="icon"><use href="#clock"/></svg><span id="hours"></span></span>
+        <a data-phone><svg class="icon"><use href="#phone"/></svg></a>
+      </div>
+      <div class="signature">© <span id="year"></span> Гараж 14 · Студия детейлинга автомобилей</div>
+    </div>
+  </footer>
+
+  <dialog id="success" aria-labelledby="success-title">
+    <div class="done"><svg class="icon"><use href="#tick"/></svg></div>
+    <h3 id="success-title">Заявка принята</h3>
+    <p>Скоро перезвоним, чтобы согласовать время визита.</p>
+    <form method="dialog"><button class="btn main">Понятно</button></form>
+  </dialog>
+  <noscript>Включите JavaScript в браузере для работы калькулятора, галереи и записи.</noscript>
+</body>
+</html>
