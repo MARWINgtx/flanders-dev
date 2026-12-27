@@ -65,6 +65,7 @@ function studio(){
   cards.forEach(el=>el.hidden=current!=='all'&&el.dataset.category!==current);
   const show=cards.filter(el=>!el.hidden);
   $('#count').textContent=String(show.length).padStart(2,'0');
+  items.classList.toggle('all-projects',current==='all');
   items.classList.toggle('apps',current==='app');
   items.classList.toggle('single',show.length===1);
   if(layout==='list'||$('.music').hidden)setWave(false);
@@ -175,11 +176,11 @@ function studio(){
  let place=0, pointer=null, offset=0, timer, stopped=!motion(), inView=false, hovering=false;
  const mod=(value,n)=>((value%n)+n)%n;
  function update(extra=0){
-   const active=mod(place,5), button=leaves[active];
+   const active=mod(place,leaves.length), button=leaves[active];
    prints.forEach((el,i)=>{
-     const x=mod(i-place+5,10)-5;
+     const x=mod(i-place+leaves.length,prints.length)-leaves.length;
      el.style.setProperty('--pos',x-extra);
-     el.style.zIndex=String(10-Math.round(Math.abs(x-extra)*2));
+     el.style.zIndex=String(prints.length-Math.round(Math.abs(x-extra)*2));
      el.style.visibility=Math.abs(x-extra)>3.6?'hidden':'visible';
      el.toggleAttribute('data-current',x===0);
      el.tabIndex=x===0?0:-1;
@@ -213,13 +214,13 @@ function studio(){
  $('.forward').onclick=()=>moveBy(1);
  prints.forEach((el,i)=>el.onclick=e=>{
    if(e.detail&&Math.abs(offset)>6)return;
-   const step=mod(i-place+5,10)-5;
+   const step=mod(i-place+leaves.length,prints.length)-leaves.length;
    if(!step)openPrint.click();else moveBy(step);
  });
  ring.onkeydown=e=>{
    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
    e.preventDefault();moveBy(e.key==='ArrowRight'?1:-1);
-   if(e.target.closest('.leaf'))prints[mod(place,10)].focus({preventScroll:true});
+   if(e.target.closest('.leaf'))prints[mod(place,prints.length)].focus({preventScroll:true});
  };
  ring.onpointerdown=e=>{
    if(e.button||!e.isPrimary||e.target.closest('.readout'))return;

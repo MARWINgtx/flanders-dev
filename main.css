@@ -508,3 +508,15 @@ html:has(.studio){background:#f4e7ca;color-scheme:light}
 @media(max-width:650px){.stripe{top:12%;bottom:9%}}
 
 .studio .print-pc img{object-fit:cover;object-position:86% 50%;transform:none;mix-blend-mode:normal;filter:none;mask-image:linear-gradient(transparent,#000 18% 68%,transparent 89%)}.studio .print-pc svg{--a:#ff792c;top:76%}.studio .print-pc span{background:#140e0b}
+
+@font-face{font-family:DeadPoster;src:url(dead-end/assets/anton.ttf);font-display:swap}
+.print-dead strong,.dead .word{font:normal 21cqw/.96 DeadPoster,Impact,sans-serif;letter-spacing:-.04em;transform:rotate(-5deg) skewX(-7deg);color:#fff3dc}
+.print-dead>span>img:first-child{object-position:58% center;opacity:.76}
+.print-dead .sign{width:63%;height:auto;left:34%;top:40%;transform:rotate(12deg)}
+.print-dead small{color:#ffcb18}
+.dead .poster{--photo:url(dead-end/assets/brooklyn.webp);container-type:size}
+.dead .word{font-size:35cqh;top:50%;transform:translateY(-50%) rotate(-5deg) skewX(-7deg)}
+.dead .sign{position:absolute;height:84%;width:auto;top:8%;left:66%;transform:translateX(-50%) rotate(9deg);transition:transform .5s}
+.dead a:hover .sign{transform:translateX(-50%) rotate(-7deg)}
+#items.list .dead .sign{left:50%}
+@media(min-width:761px){#items.all-projects:not(.list) .dead{grid-column:1/-1}#items.all-projects:not(.list) .dead .poster{aspect-ratio:3.85}}
