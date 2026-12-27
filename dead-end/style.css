@@ -345,3 +345,5 @@ html:has(dialog[open]){overflow:hidden}
  .lights :is(.pulse,.dim)>:nth-child(n+3){transform:translate(-60px,-38px)}
 }
 
+
+@media(max-width:900px){#home:after{display:none}.city,.block{background-image:url(../lite/brooklyn.webp)}.city{will-change:auto;filter:none}.sunlight{background-image:url(../lite/day.webp)}#home:not(.day-seen) .sunlight{background-image:none}.face{filter:none}input,textarea,select{font-size:max(16px,1em)}header,dialog::backdrop{backdrop-filter:none!important}}

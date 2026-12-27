@@ -72,7 +72,7 @@ function filter(id){
  q('#rack').classList.toggle('sneakers',id==='shoes'||id==='pants');
  q('#rack').classList.toggle('all-items',id==='all');
  all('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===id));
- q('#rack').innerHTML=items.map(([name,cat,price],i)=>id==='all'||id===cat?`<button class="item" data-item="${i}" style="animation-delay:${id==='all'?i*32:0}ms"><div><img src="assets/item${i}.webp" alt=""><b aria-hidden="true">+</b></div><strong>${name}</strong><span>${money(price)}</span></button>`:'').join('')
+ q('#rack').innerHTML=items.map(([name,cat,price],i)=>id==='all'||id===cat?`<button class="item" data-item="${i}" style="animation-delay:${id==='all'?i*32:0}ms"><div><img loading="lazy" decoding="async" src="assets/item${i}.webp" alt=""><b aria-hidden="true">+</b></div><strong>${name}</strong><span>${money(price)}</span></button>`:'').join('')
 }
 filter('all');
 function browse(id='all'){if(drawer.open)drawer.close();filter(id);q('#drop').scrollIntoView()}

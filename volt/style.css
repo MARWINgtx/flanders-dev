@@ -389,3 +389,5 @@ h2,h3{letter-spacing:-.035em}
 }
 
 .back{display:flex;justify-content:space-between;align-items:center;background:#c0ff38;color:#111;padding:10px 4%;font-size:clamp(12px,2vw,14px);font-weight:500}.back a:hover{text-decoration:underline;color:#111}
+
+@media(max-width:900px){:root{font-family:system-ui,sans-serif}.scene{background-image:url(../lite/hero.webp)}input,textarea,select{font-size:max(16px,1em)}header,dialog::backdrop{backdrop-filter:none!important}}

@@ -1384,3 +1384,5 @@ legend {
   .service-visual, .service-info { position: relative; inset: auto; width: auto; transform: none; }
   #selection { position: relative; left: 0; padding: 16px 6vw; }
 }
+
+@media(max-width:900px){input,textarea,select{font-size:max(16px,1em)}header,dialog::backdrop{backdrop-filter:none!important}}

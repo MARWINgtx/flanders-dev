@@ -40,7 +40,7 @@ function photo(p){
  const builtIn=typeof p.img==='number';
  const url=imageSource(p.img);
  const tone=p.background==='dark'||(builtIn&&p.background!=='light')?'dark':'light';
- return `<img class="productImg ${tone}" src="${escapeText(url)}" alt="${escapeText(p.name)}" loading="lazy">`
+ return `<img class="productImg ${tone}" src="${escapeText(url)}" alt="${escapeText(p.name)}" loading="lazy" decoding="async">`
 }
 document.addEventListener('error',e=>{
  const img=e.target;
@@ -418,4 +418,5 @@ $('#examples').innerHTML=visibleReviews.map(([id,n,t])=>{
 $('#contact').innerHTML='<a href="../volt-project.html">К описанию проекта VOLT</a>';
 $('#address').textContent=shop.address;$('#hours').textContent=shop.hours;
 render();builder();
+
 

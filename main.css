@@ -520,3 +520,6 @@ html:has(.studio){background:#f4e7ca;color-scheme:light}
 .dead a:hover .sign{transform:translateX(-50%) rotate(-7deg)}
 #items.list .dead .sign{left:50%}
 @media(min-width:761px){#items.all-projects:not(.list) .dead{grid-column:1/-1}#items.all-projects:not(.list) .dead .poster{aspect-ratio:3.85}}
+
+
+@media(max-width:900px){.volt{--photo:url(lite/hero.webp)}.garage{--photo:url(lite/garage-cover.webp)}.system{--photo:url(lite/system-cover.webp)}.dead .poster{--photo:url(lite/brooklyn.webp)}.cover:before{background-image:linear-gradient(90deg,#080504de,#0805048a 46%,#0002 100%),url(lite/hero.webp)}#twist{animation:none!important}.leaf{filter:none!important}input,textarea,select{font-size:max(16px,1em)}header,dialog::backdrop{backdrop-filter:none!important}}

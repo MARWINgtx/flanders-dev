@@ -2,7 +2,7 @@
 // A small local depth buffer keeps the shoes available in WebViews without WebGL.
 function makeHighTops(target){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:true});
- const W=canvas.width=420,H=canvas.height=600,frame=ctx.createImageData(W,H);
+ const mobile=matchMedia("(max-width:900px), (pointer:coarse)").matches,W=canvas.width=mobile?210:420,H=canvas.height=mobile?300:600,frame=ctx.createImageData(W,H);
  const pixels=new Uint32Array(frame.data.buffer),depth=new Float32Array(W*H);
  target.append(canvas);
  const {sin,cos,hypot,PI,pow,abs,min,max}=Math,tau=2*PI;
@@ -132,12 +132,12 @@ function makeHighTops(target){
  }
  let prev=Infinity,wasDay;
  return (yaw,day)=>{
-  if(Math.abs(yaw-prev)<.55&&day===wasDay)return;
+  if(Math.abs(yaw-prev)<(mobile?1.6:.55)&&day===wasDay)return;
   prev=yaw;wasDay=day;
   const si=sin(yaw*PI/180),co=cos(yaw*PI/180);
   let k=0;
   for(const [x,y,z] of verts){
-   const d=z*co-x*si,scale=2*1160/(1160-d);
+   const d=z*co-x*si,scale=(W/210)*1160/(1160-d);
    pos[k++]=W/2+(x*co+z*si)*scale;
    pos[k++]=y*scale;
    pos[k++]=d;

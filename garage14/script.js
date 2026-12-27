@@ -125,7 +125,7 @@
   $('#service-grid').innerHTML = services.map((s, i) => `
     <article class="service">
       <div class="service-visual">
-        <img width="1248" height="832" src="${servicePhotos[i]}.jpg" alt="${esc(s.title)}" loading="${i === 0 ? 'eager' : 'lazy'}">
+        <img width="1248" height="832" decoding="async" src="${innerWidth<=900 ? "../lite/"+servicePhotos[i]+".webp" : servicePhotos[i]+".jpg"}" alt="${esc(s.title)}" loading="${i === 0 ? 'eager' : 'lazy'}">
       </div>
       <div class="service-info">
         <small>Услуга · 0${i + 1} / 0${services.length}</small>
@@ -213,7 +213,7 @@
     const items = category === 'Все' ? works : works.filter(w => w.category === category);
     $('#gallery').innerHTML = items.map(w => `
       <article class="work">
-        <div class="model"><img src="${esc(w.photo)}" alt="${esc(w.car + ' — ' + w.job)}" loading="lazy"></div>
+        <div class="model"><img decoding="async" src="${innerWidth<=900 ? "../lite/"+esc(w.photo).replace(".jpg",".webp") : esc(w.photo)}" alt="${esc(w.car + ' — ' + w.job)}" loading="lazy"></div>
         <div class="work-info">
           <span>${esc(w.category)}</span>
           <h3>${esc(w.car)}</h3>
@@ -660,6 +660,7 @@
     // Исправлен баг невидимых заголовков при быстром скролле или переходе по якорю
     for (const [el, img, title] of endScenes) {
       const p = between(el._top - height, el._top + height, y);
+      if(el._progress===p)continue;el._progress=p;
       if (img) move(img, 0, (p - 0.5) * 7, 1);
       if (title) {
         const appear = fade(0.05, 0.40, p);
@@ -674,6 +675,7 @@
     const dt = Math.min(45, clock - last || 16);
     last = clock;
     frame = 0;
+    if(innerWidth<=900)now=goal;
     now += (goal - now) * (1 - Math.exp(-dt / 56));
     if (Math.abs(goal - now) < 0.25 || Math.abs(goal - now) > height * 0.85) now = goal;
     render(now);

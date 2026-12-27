@@ -130,7 +130,7 @@ function studio(){
  const ctx=wave.getContext('2d');
  let playing=false,visible=false,wFrame=0,time=0,previous=0;
  function fit(c){
-  const r=Math.min(devicePixelRatio,2);
+  const r=Math.min(devicePixelRatio,innerWidth<=900?1:2);
   c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);
  }
  function drawWave(){
@@ -150,7 +150,7 @@ function studio(){
  function beat(t){
   wFrame=0;
   if(!playing||!visible||document.hidden)return;
-  if(t-previous>=32){time+=Math.min(t-previous,50)*.003;drawWave();previous=t}
+  if(t-previous>=(innerWidth<=900?41:32)){time+=Math.min(t-previous,50)*.003;drawWave();previous=t}
   wFrame=requestAnimationFrame(beat);
  }
  function setWave(on){
@@ -228,18 +228,18 @@ function studio(){
    e.target.setPointerCapture(pointer);
    const start=e.clientX,unit=leaves[0].offsetWidth;
    clearTimeout(timer);
-   ring.onpointermove=ev=>{
+   let dragFrame=0;ring.onpointermove=ev=>{
      if(ev.pointerId!==pointer)return;
      offset=ev.clientX-start;
      if(Math.abs(offset)>6){
        ring.setPointerCapture(pointer);
        ring.classList.add('dragging');
-       update(Math.max(-2,Math.min(2,-offset/unit)));
+       if(!dragFrame)dragFrame=requestAnimationFrame(()=>{dragFrame=0;update(Math.max(-2,Math.min(2,-offset/unit)))});
      }
    };
    function finish(ev){
      if(ev.pointerId!==pointer)return;
-     pointer=null;ring.onpointermove=null;ring.classList.remove('dragging');
+     cancelAnimationFrame(dragFrame);pointer=null;ring.onpointermove=null;ring.classList.remove('dragging');
      moveBy(ev.type==='pointercancel'||Math.abs(offset)<unit*.16?0:-Math.sign(offset)*(Math.abs(offset)>unit*1.35?2:1));
    }
    ring.onpointerup=ring.onpointercancel=finish;
@@ -258,3 +258,4 @@ function studio(){
  });
  all('.work,.desk h2,.bench,.studio .split>h2,.bio,.final h2').forEach(el=>reveal.observe(el));
 }
+

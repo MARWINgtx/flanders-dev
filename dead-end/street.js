@@ -180,6 +180,7 @@ function place(e,btn){
 }
 const time=q('#time'),block=q('.block');
 function setDay(day){
+ if(day)home.classList.add("day-seen");requestAnimationFrame(redraw);
  home.classList.remove('night');
  home.classList.toggle('day',day);
  document.body.classList.toggle('day-mode',day);
@@ -214,6 +215,7 @@ function size(){
  rig.style.setProperty('--scale',scale);
 }
 size();new ResizeObserver(size).observe(home);
+const portable=matchMedia("(max-width:900px), (pointer:coarse)");
 let raf=0,last=0,lastPaint=Infinity;
 function redraw(){if(!raf&&visible)raf=requestAnimationFrame(frame)}
 function frame(now){
@@ -234,7 +236,7 @@ function frame(now){
  const yaw=angle+parX*9*eased;
  const pitch=-4-parY*4*eased;
  pole.style.transform=`rotateX(${pitch}deg) rotateY(${yaw}deg)`;
- if(Math.abs(yaw-lastPaint)>.07){
+ if(Math.abs(yaw-lastPaint)>(portable.matches?1:.07)){
  lastPaint=yaw;
  for(const {shade,az} of segments){
   const light=Math.cos(rad*(az+yaw+20));
@@ -253,7 +255,7 @@ function frame(now){
  const pull=clamp(vel*(p.rope?.033:.008),-21,21);
  p.v+=((pull-p.offset)*(p.rope?37:80)-p.v*(p.rope?5.4:8))*dt;
  p.offset+=p.v*dt;
- const sway=eased*(Math.sin(now*.0018+p.phase)*(p.rope?2.8:.65)+p.offset);
+ const sway=eased*((portable.matches?0:Math.sin(now*.0018+p.phase))*(p.rope?2.8:.65)+p.offset);
  if(p.hook){
   const a=(p.tilt+sway)*rad;
   const x=-63*Math.cos(a)-13*Math.sin(a),y=-63*Math.sin(a)+13*Math.cos(a);
@@ -269,7 +271,7 @@ function frame(now){
  const front=Math.cos(rad*(yaw+az))>0;
  if(btn.tabIndex!==(front?0:-1)){btn.tabIndex=front?0:-1;btn.setAttribute('aria-hidden',String(!front))}
  }
- if(!reduced.matches||goal!==null||drag||Math.abs(oldX-parX)+Math.abs(oldY-parY)>.001)redraw();
+ if((!reduced.matches&&!portable.matches)||goal!==null||(!drag&&Math.abs(vel)>.3)||(!drag&&pieces.some(p=>Math.abs(p.v)+Math.abs(p.offset)>.05))||Math.abs(oldX-parX)+Math.abs(oldY-parY)>.001)redraw();
 }
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;redraw()}).observe(home);
 reduced.onchange=redraw;redraw();
@@ -306,7 +308,7 @@ home.addEventListener('pointerdown',e=>{
  goal=null;vel=0;home.setPointerCapture(e.pointerId);redraw();
 });
 home.addEventListener('pointermove',e=>{
- if(e.pointerType==='mouse'){
+ if(e.pointerType==='mouse'&&!portable.matches){
  mx=e.clientX/home.clientWidth-.5;my=e.clientY/home.clientHeight-.5;
  if(!tray.hidden){aim.hidden=!e.target.closest('.face,.tube,.pillar');aim.style.left=e.clientX+'px';aim.style.top=e.clientY+'px'}
  }
