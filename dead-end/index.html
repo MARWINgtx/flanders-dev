@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111210">
+<title>DEAD END® — Уличная одежда · Drop 001</title>
+<meta name="description" content="Первая коллекция DEAD END. Футболки, худи, деним и аксессуары. Выбирай вещи на перекрёстке Бруклина.">
+<link rel="icon" href="assets/smile.svg">
+<link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/brooklyn.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="store.js"></script><script defer src="shoes.js"></script><script defer src="street.js"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M12 4l8 8-8 8"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+<symbol id="orbit" viewBox="0 0 48 28"><path d="M13 21c-16-3-12-14 11-14s29 12 4 15m5-5-6 5 7 4"/><path d="M22 1h4v13h-4z"/></symbol>
+<symbol id="sticker" viewBox="0 0 24 24"><path d="M20 15a9.5 9.5 0 1 0-5 5ZM14 20v-3a4 4 0 0 1 4-4h3M7 9h2m4 0h2m-7 4q2 3 4 2"/></symbol>
+</defs></svg>
+<header>
+ <a class="brand" href="#home" aria-label="Dead End — в начало">DEAD END<sup>®</sup></a>
+ <nav id="links"><a href="#drop">Каталог</a><a href="#lookbook">Лукбук</a><button data-about>О бренде</button></nav>
+ <div class="tools">
+  <button id="time" title="Включить день" aria-label="Включить день">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></g><path class="moon" d="M20.7 14.8A9 9 0 0 1 9.2 3.3 9 9 0 1 0 20.7 14.8Z"/></svg>
+   <span>День</span>
+  </button>
+  <button id="sound" aria-label="Звук улицы" aria-pressed="false" title="Звук улицы"><i><b></b><b></b><b></b><b></b><b></b></i><span>Звук выкл</span></button>
+  <button id="bagBtn" aria-label="Корзина"><svg><use href="#bag"/></svg><span>Корзина</span><em id="count">0</em></button>
+  <button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+<section id="home">
+ <div class="city"><div class="block">
+  <div class="lights">
+   <svg viewBox="0 0 1672 941" aria-hidden="true">
+    <defs>
+     <radialGradient id="warm"><stop stop-color="#ffe4ab"/><stop offset=".27" stop-color="#ff9138" stop-opacity=".54"/><stop offset="1" stop-color="#ff7825" stop-opacity="0"/></radialGradient>
+     <radialGradient id="dip"><stop stop-color="#150e08" stop-opacity=".95"/><stop offset=".38" stop-color="#251a13" stop-opacity=".56"/><stop offset="1" stop-color="#251a13" stop-opacity="0"/></radialGradient>
+     <g id="flare"><ellipse rx="39" ry="33" fill="url(#warm)"/><ellipse rx="52" ry="1.8" fill="url(#warm)"/><ellipse rx="1.6" ry="15" fill="url(#warm)"/></g>
+    </defs>
+    <g class="steady">
+     <use href="#flare" transform="translate(1117 233) scale(2.1 1.1)"/>
+     <use href="#flare" transform="translate(854 473) scale(.93)"/>
+     <use href="#flare" transform="translate(419 538) scale(.85)"/>
+     <use href="#flare" transform="translate(719 577) scale(.44)"/>
+     <ellipse cx="1105" cy="895" rx="148" ry="53" fill="url(#warm)"/>
+     <ellipse cx="855" cy="768" rx="42" ry="88" fill="url(#warm)"/>
+     <ellipse cx="415" cy="734" rx="54" ry="101" fill="url(#warm)"/>
+    </g>
+    <g class="dim" fill="url(#dip)">
+     <ellipse cx="779" cy="533" rx="32" ry="25"/><ellipse cx="788" cy="568" rx="24" ry="66"/>
+     <ellipse cx="773" cy="744" rx="31" ry="105"/>
+    </g>
+    <g class="pulse">
+     <use href="#flare" transform="translate(779 533) scale(.93)"/>
+     <ellipse cx="791" cy="569" rx="20" ry="54" fill="url(#warm)"/>
+     <ellipse cx="773" cy="741" rx="30" ry="91" fill="url(#warm)"/>
+     <g id="ripples"></g>
+    </g>
+   </svg>
+  </div>
+  <div class="sunlight"></div>
+ </div></div><div class="shade"></div>
+ <div class="intro">
+  <div class="eyebrow"><i></i> DROP 001 <span>/</span> BROOKLYN, NY</div>
+  <h1 aria-label="Dead End"><span>DEAD</span><span>END</span><button aria-label="Смайлик" id="smiley"><img src="assets/smile.svg" alt=""></button></h1>
+  <a class="yellow" href="#drop">Смотреть дроп <svg><use href="#arrow"/></svg></a>
+ </div>
+ <div class="rig"><div class="lens"><div class="rotor" id="pole" aria-label="Вращающийся столб с указателями" role="group"></div></div></div>
+ <div class="bottom">
+  <a class="scroll" href="#drop"><svg><use href="#arrow"/></svg> Скролл вниз</a>
+  <div class="spin"><button aria-label="Повернуть влево" data-turn="-1">‹</button><div><svg><use href="#orbit"/></svg>Крути столб</div><button aria-label="Повернуть вправо" data-turn="1">›</button></div>
+  <button id="slap"><svg><use href="#sticker"/></svg>Наклеить стикер<span>+</span></button>
+ </div>
+ <aside id="tray" hidden><div class="row"><strong>Выбери стикер</strong><button aria-label="Закрыть стикеры" data-exit>×</button></div><div id="stickers"></div><div class="row"><small>Нажми на столб или знак</small><button id="undo">Отменить</button></div></aside>
+ <div id="aim" hidden></div>
+</section>
+<section id="drop" class="paper">
+ <div class="row shop-title"><h2>DROP 001<sup>®</sup></h2><span class="code">DE / BKLYN<br>40°42′ N 73°56′ W</span></div>
+ <div id="filters" aria-label="Категории"></div>
+ <div id="rack"></div>
+</section>
+<section id="lookbook">
+ <div class="row"><h2>LOOKBOOK</h2><span class="code">AFTER HOURS<br>VOL. 01</span></div>
+ <div class="shots"><button data-item="0"><img loading="lazy" src="assets/look0.webp" alt="Худи Blackletter на крыше"><span>01 / Blackletter ↗</span></button><button data-item="1"><img loading="lazy" src="assets/look1.webp" alt="Футболка No Signal у стены с граффити"><span>02 / No Signal ↗</span></button></div>
+</section>
+</main>
+<footer><a href="#home" class="brand">DEAD END<sup>®</sup></a><button data-about>О бренде</button><a href="#home">Наверх ↑</a></footer>
+<dialog id="drawer" aria-label="Магазин"><div class="panel-top row"><strong></strong><button aria-label="Закрыть" id="dismiss"><svg><use href="#close"/></svg></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
